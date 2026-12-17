@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Sign in | HospitalScope</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+  </head>
+  <body data-demo-admin-email-only="{{ 'true' if demo_admin_email_only else 'false' }}">
+    <main class="auth-layout">
+      <section class="auth-card" aria-labelledby="auth-title">
+        <a class="brand" href="/" aria-label="HospitalScope home">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span>Hospital<span class="brand-light">Scope</span></span>
+        </a>
+        <div class="eyebrow">HOSPITAL OPERATIONS</div>
+        <h1 id="auth-title">Your workspace, in one place.</h1>
+        <p class="intro">Sign in to manage your hospital appointments, or create an account as a patient or doctor.</p>
+
+        <div class="role-options" role="group" aria-label="Choose your account type">
+          <button class="role-option" type="button" aria-pressed="false" data-role="admin">Admin</button>
+          <button class="role-option active" type="button" aria-pressed="true" data-role="patient">Patient</button>
+          <button class="role-option" type="button" aria-pressed="false" data-role="doctor">Doctor</button>
+        </div>
+
+        <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Account options">
+          <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-form" data-mode="login">Log in</button>
+          <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false" aria-controls="signup-form" data-mode="signup">Create account</button>
+        </div>
+
+        <form class="auth-form" id="login-form" data-auth-form="login">
+          <p class="selected-role-label" id="selected-role-label">Patient login</p>
+          <label>Email address<input id="login-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+          <label id="login-password-label">Password<input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Your password" required></label>
+          <button class="submit-button" type="submit">Log in</button>
+        </form>
+
+        <form class="auth-form hidden" id="signup-form" data-auth-form="signup">
+          <p class="selected-role-label">Create your patient account</p>
+          <label>Your name<input name="name" type="text" autocomplete="name" maxlength="100" placeholder="Alex Morgan" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters" required></label>
+          <div class="auth-row">
+            <label>Age<input name="age" type="number" min="0" max="130" required></label>
+            <label>Gender<select name="gender" required><option value="">Select…</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></label>
+          </div>
+          <label>Phone number<input name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="555-0101" required></label>
+          <button class="submit-button" type="submit">Create account</button>
+        </form>
+
+        <form class="auth-form hidden" id="doctor-signup-form" data-auth-form="doctor-signup">
+          <p class="selected-role-label">Create your doctor account</p>
+          <label>Doctor name<input name="name" type="text" autocomplete="name" maxlength="100" placeholder="Dr. Alex Morgan" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="doctor@example.com" required></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters" required></label>
+          <label>Specialization<input name="specialization" type="text" maxlength="100" placeholder="e.g. Pediatric cardiology" required></label>
+          <label>Department<select name="department" required><option value="">Select…</option><option>Cardiology</option><option>Dermatology</option><option>General medicine</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option></select></label>
+          <button class="submit-button" type="submit">Create doctor account</button>
+        </form>
+        <p class="form-error hidden" id="form-error" role="alert"></p>
+        <p class="privacy-note"><span aria-hidden="true">●</span> Demo project only. Use fictional patient data, never real health information.</p>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='auth.js') }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: hospitalscope
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT wsgi:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_DB
+        value: hospitalscope
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: DEMO_ADMIN_EMAIL_ONLY
+        value: "0"
+      - key: FLASK_DEBUG
+        value: "0"
